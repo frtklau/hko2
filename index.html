@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>香島天氣站 · HK Weather Nexus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body class="phase-night cond-cloudy">
+
+<!-- ===== SVG 圖標庫（霓虹風格描述性圖標） ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ic-sun" viewBox="0 0 100 100">
+    <g class="anim-rays">
+      <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+        <line x1="50" y1="4"  x2="50" y2="16"/><line x1="50" y1="84" x2="50" y2="96"/>
+        <line x1="4"  y1="50" x2="16" y2="50"/><line x1="84" y1="50" x2="96" y2="50"/>
+        <line x1="17" y1="17" x2="26" y2="26"/><line x1="74" y1="74" x2="83" y2="83"/>
+        <line x1="17" y1="83" x2="26" y2="74"/><line x1="74" y1="26" x2="83" y2="17"/>
+      </g>
+    </g>
+    <circle cx="50" cy="50" r="22" fill="currentColor" class="glow-fill"/>
+    <circle cx="50" cy="50" r="22" fill="none" stroke="currentColor" stroke-width="2" opacity=".5"/>
+  </symbol>
+
+  <symbol id="ic-moon" viewBox="0 0 100 100">
+    <path d="M62 12 A38 38 0 1 0 88 62 A30 30 0 1 1 62 12 Z" fill="currentColor" class="glow-fill"/>
+    <circle cx="30" cy="24" r="2" fill="currentColor" class="twinkle"/>
+    <circle cx="78" cy="18" r="1.6" fill="currentColor" class="twinkle t2"/>
+    <circle cx="88" cy="34" r="1.4" fill="currentColor" class="twinkle t3"/>
+  </symbol>
+
+  <symbol id="ic-cloud" viewBox="0 0 100 100">
+    <path class="anim-drift" d="M28 68 A16 16 0 0 1 30 36 A20 20 0 0 1 68 34 A15 15 0 0 1 70 68 Z"
+      fill="currentColor" opacity=".85" class="glow-fill"/>
+  </symbol>
+
+  <symbol id="ic-cloud-sun" viewBox="0 0 100 100">
+    <g class="anim-rays" style="transform-origin:34px 32px">
+      <g stroke="currentColor" stroke-width="3.4" stroke-linecap="round">
+        <line x1="34" y1="6" x2="34" y2="15"/><line x1="10" y1="32" x2="19" y2="32"/>
+        <line x1="16" y1="13" x2="23" y2="20"/><line x1="52" y1="13" x2="45" y2="20"/>
+      </g>
+    </g>
+    <circle cx="34" cy="32" r="13" fill="currentColor" class="glow-fill"/>
+    <path class="anim-drift" d="M34 82 A14 14 0 0 1 36 54 A18 18 0 0 1 70 53 A13 13 0 0 1 72 82 Z"
+      fill="currentColor" opacity=".9"/>
+  </symbol>
+
+  <symbol id="ic-rain" viewBox="0 0 100 100">
+    <path d="M28 56 A15 15 0 0 1 30 26 A19 19 0 0 1 66 24 A14 14 0 0 1 68 56 Z"
+      fill="currentColor" opacity=".85" class="glow-fill"/>
+    <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <line class="drop d1" x1="34" y1="66" x2="30" y2="80"/>
+      <line class="drop d2" x1="50" y1="66" x2="46" y2="84"/>
+      <line class="drop d3" x1="66" y1="66" x2="62" y2="80"/>
+    </g>
+  </symbol>
+
+  <symbol id="ic-thunder" viewBox="0 0 100 100">
+    <path d="M28 52 A15 15 0 0 1 30 22 A19 19 0 0 1 66 20 A14 14 0 0 1 68 52 Z"
+      fill="currentColor" opacity=".8" class="glow-fill"/>
+    <path class="anim-flash" d="M54 54 L38 82 L50 82 L44 100 L66 70 L53 70 L62 54 Z"
+      fill="currentColor"/>
+  </symbol>
+
+  <symbol id="ic-fog" viewBox="0 0 100 100">
+    <g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+      <path class="fog f1" d="M18 34 Q34 28 50 34 T 82 34"/>
+      <path class="fog f2" d="M18 52 Q34 46 50 52 T 82 52"/>
+      <path class="fog f3" d="M18 70 Q34 64 50 70 T 82 70"/>
+    </g>
+  </symbol>
+
+  <symbol id="ic-wind" viewBox="0 0 100 100">
+    <g stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none">
+      <path class="fog f1" d="M12 36 H58 A10 10 0 1 0 48 26"/>
+      <path class="fog f2" d="M12 56 H74 A10 10 0 1 1 64 66"/>
+      <path class="fog f3" d="M12 76 H44"/>
+    </g>
+  </symbol>
+
+  <symbol id="ic-drop" viewBox="0 0 100 100">
+    <path d="M50 10 C50 10 22 44 22 62 A28 28 0 0 0 78 62 C78 44 50 10 50 10 Z"
+      fill="currentColor" class="glow-fill"/>
+  </symbol>
+
+  <symbol id="ic-gauge" viewBox="0 0 100 100">
+    <path d="M14 66 A36 36 0 1 1 86 66" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    <line x1="50" y1="66" x2="68" y2="42" stroke="currentColor" stroke-width="5" stroke-linecap="round" class="anim-needle"/>
+    <circle cx="50" cy="66" r="6" fill="currentColor"/>
+  </symbol>
+
+  <symbol id="ic-eye" viewBox="0 0 100 100">
+    <path d="M8 50 Q50 14 92 50 Q50 86 8 50 Z" fill="none" stroke="currentColor" stroke-width="5"/>
+    <circle cx="50" cy="50" r="14" fill="currentColor" class="glow-fill"/>
+  </symbol>
+
+  <symbol id="ic-uv" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="16" fill="currentColor" class="glow-fill"/>
+    <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <line x1="50" y1="12" x2="50" y2="24"/><line x1="50" y1="76" x2="50" y2="88"/>
+      <line x1="12" y1="50" x2="24" y2="50"/><line x1="76" y1="50" x2="88" y2="50"/>
+      <line x1="24" y1="24" x2="32" y2="32"/><line x1="68" y1="68" x2="76" y2="76"/>
+      <line x1="24" y1="76" x2="32" y2="68"/><line x1="68" y1="32" x2="76" y2="24"/>
+    </g>
+  </symbol>
+
+  <symbol id="ic-alert" viewBox="0 0 100 100">
+    <path d="M50 8 L94 86 H6 Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+    <line x1="50" y1="36" x2="50" y2="62" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="50" cy="74" r="4.5" fill="currentColor"/>
+  </symbol>
+
+  <!-- ===== 吉祥物 Happy（9 款 pose） ===== -->
+  <defs>
+    <pattern id="mcTread" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="13" height="13" fill="#b3bac2"/>
+      <path d="M0 6.5 H13 M6.5 0 V13" stroke="#828a94" stroke-width="2.6" fill="none"/>
+    </pattern>
+    <g id="mcHat">
+      <g transform="rotate(-8 100 38.5)">
+        <rect x="57" y="32" width="86" height="13" rx="5" fill="url(#mcTread)" stroke="#14181d" stroke-width="5"/>
+        <rect x="63" y="35" width="74" height="7" rx="3.5" fill="none" stroke="#8a929c" stroke-width="1.5" opacity="0.9"/>
+        <circle cx="100" cy="38.5" r="2.8" fill="#7d8590" stroke="#14181d" stroke-width="1.8"/>
+      </g>
+    </g>
+  </defs>
+
+  <symbol id="mc-idle" viewBox="0 0 200 200">
+    <ellipse cx="85" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="115" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="64" cy="158" rx="9.5" ry="13" transform="rotate(18 64 158)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="136" cy="158" rx="9.5" ry="13" transform="rotate(-18 136 158)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="100" cy="163" rx="33" ry="25" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <ellipse cx="100" cy="104" rx="56" ry="52" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <use href="#mcHat"/>
+    <ellipse cx="66" cy="118" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <ellipse cx="134" cy="118" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <ellipse cx="79" cy="100" rx="12.5" ry="15.5" fill="#fff" stroke="#14181d" stroke-width="4"/>
+    <ellipse cx="121" cy="100" rx="12.5" ry="15.5" fill="#fff" stroke="#14181d" stroke-width="4"/>
+    <circle cx="82" cy="103" r="6.5" fill="#14181d"/>
+    <circle cx="118" cy="103" r="6.5" fill="#14181d"/>
+    <circle cx="84.5" cy="100" r="2.2" fill="#fff"/>
+    <circle cx="120.5" cy="100" r="2.2" fill="#fff"/>
+    <path d="M91 127 Q100 135 109 127" fill="none" stroke="#14181d" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="mc-sunny" viewBox="0 0 200 200">
+    <ellipse cx="85" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="115" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="64" cy="158" rx="9.5" ry="13" transform="rotate(18 64 158)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="140" cy="122" rx="9" ry="13.5" transform="rotate(-38 140 122)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="100" cy="163" rx="33" ry="25" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <ellipse cx="100" cy="104" rx="56" ry="52" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <use href="#mcHat"/>
+    <ellipse cx="66" cy="120" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <ellipse cx="134" cy="120" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <path d="M64 96 L50 91 M136 96 L150 91" stroke="#14181d" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <rect x="63" y="89" width="31" height="23" rx="9" fill="#14181d"/>
+    <rect x="106" y="89" width="31" height="23" rx="9" fill="#14181d"/>
+    <path d="M94 97 Q100 93 106 97" stroke="#14181d" stroke-width="5" fill="none"/>
+    <path d="M69 107 L85 93 M112 107 L128 93" stroke="#fff" stroke-width="3" opacity="0.85" stroke-linecap="round"/>
+    <path d="M88 124 Q100 141 112 124 Z" fill="#14181d" stroke="#14181d" stroke-width="3" stroke-linejoin="round"/>
+  </symbol>
+
+  <symbol id="mc-night" viewBox="0 0 200 200">
+    <ellipse cx="85" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="115" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="64" cy="158" rx="9.5" ry="13" transform="rotate(18 64 158)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="136" cy="158" rx="9.5" ry="13" transform="rotate(-18 136 158)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="100" cy="163" rx="33" ry="25" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <ellipse cx="100" cy="104" rx="56" ry="52" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <use href="#mcHat"/>
+    <ellipse cx="66" cy="118" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <ellipse cx="134" cy="118" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <path d="M68 100 Q79 108 90 100" fill="none" stroke="#14181d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M110 100 Q121 108 132 100" fill="none" stroke="#14181d" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="100" cy="128" rx="4" ry="5" fill="#14181d"/>
+    <path d="M166 34 A17 17 0 1 0 166 68 A24 24 0 0 1 166 34 Z" fill="#ffe9a0" stroke="#14181d" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M40 36 h11 l-11 11 h11" fill="none" stroke="#14181d" stroke-width="3.5" stroke-linejoin="round" opacity="0.85"/>
+    <path d="M28 58 h8 l-8 8 h8" fill="none" stroke="#14181d" stroke-width="3" stroke-linejoin="round" opacity="0.6"/>
+  </symbol>
+
+  <symbol id="mc-cloudy" viewBox="0 0 200 200">
+    <path d="M52 182 Q40 182 40 171 Q40 160 52 159 Q54 145 68 145 Q76 134 90 138 Q100 128 112 136 Q126 132 132 144 Q146 145 148 158 Q158 160 158 171 Q158 182 146 182 Z"
+      fill="#f4f8fb" stroke="#14181d" stroke-width="6" stroke-linejoin="round"/>
+    <ellipse cx="58" cy="140" rx="9.5" ry="13" transform="rotate(-32 58 140)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="142" cy="140" rx="9.5" ry="13" transform="rotate(32 142 140)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="100" cy="146" rx="33" ry="25" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <ellipse cx="100" cy="90" rx="56" ry="52" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <g transform="translate(0 -14)"><use href="#mcHat"/></g>
+    <ellipse cx="66" cy="104" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <ellipse cx="134" cy="104" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <ellipse cx="79" cy="86" rx="12.5" ry="15.5" fill="#fff" stroke="#14181d" stroke-width="4"/>
+    <ellipse cx="121" cy="86" rx="12.5" ry="15.5" fill="#fff" stroke="#14181d" stroke-width="4"/>
+    <circle cx="82" cy="89" r="6.5" fill="#14181d"/>
+    <circle cx="118" cy="89" r="6.5" fill="#14181d"/>
+    <circle cx="84.5" cy="86" r="2.2" fill="#fff"/>
+    <circle cx="120.5" cy="86" r="2.2" fill="#fff"/>
+    <path d="M89 112 Q100 122 111 112" fill="none" stroke="#14181d" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="mc-rain" viewBox="0 0 200 200">
+    <ellipse cx="85" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="115" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="64" cy="158" rx="9.5" ry="13" transform="rotate(18 64 158)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="138" cy="120" rx="9" ry="13" transform="rotate(-30 138 120)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="100" cy="163" rx="33" ry="25" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <ellipse cx="100" cy="104" rx="56" ry="52" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <use href="#mcHat"/>
+    <ellipse cx="66" cy="118" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <ellipse cx="134" cy="118" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <ellipse cx="79" cy="100" rx="12.5" ry="15.5" fill="#fff" stroke="#14181d" stroke-width="4"/>
+    <ellipse cx="121" cy="100" rx="12.5" ry="15.5" fill="#fff" stroke="#14181d" stroke-width="4"/>
+    <circle cx="82" cy="103" r="6.5" fill="#14181d"/>
+    <circle cx="118" cy="103" r="6.5" fill="#14181d"/>
+    <circle cx="84.5" cy="100" r="2.2" fill="#fff"/>
+    <circle cx="120.5" cy="100" r="2.2" fill="#fff"/>
+    <path d="M92 127 q4 4 8 0 q4 4 8 0" fill="none" stroke="#14181d" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M110 60 Q148 16 186 60 Q177 52 168 60 Q158 52 148 60 Q138 52 129 60 Q119 52 110 60 Z"
+      fill="#5aa7e8" stroke="#14181d" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M148 60 L142 116" stroke="#14181d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M142 116 q-3 11 8 10" fill="none" stroke="#14181d" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="40" cy="66" rx="3.2" ry="5.5" fill="#7cc4f0" stroke="#14181d" stroke-width="2.5"/>
+    <ellipse cx="30" cy="94" rx="3.2" ry="5.5" fill="#7cc4f0" stroke="#14181d" stroke-width="2.5"/>
+    <ellipse cx="44" cy="122" rx="3.2" ry="5.5" fill="#7cc4f0" stroke="#14181d" stroke-width="2.5"/>
+  </symbol>
+
+  <symbol id="mc-thunder" viewBox="0 0 200 200">
+    <path d="M36 26 L50 26 L42 42 L54 42 L32 70 L39 50 L29 50 Z" fill="#ffd93d" stroke="#14181d" stroke-width="3.5" stroke-linejoin="round"/>
+    <ellipse cx="85" cy="188" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="115" cy="188" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="100" cy="166" rx="35" ry="23" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <ellipse cx="100" cy="106" rx="56" ry="52" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <use href="#mcHat"/>
+    <path d="M70 98 L82 104 L70 110" fill="none" stroke="#14181d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M130 98 L118 104 L130 110" fill="none" stroke="#14181d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="100" cy="130" rx="7" ry="9" fill="#14181d"/>
+    <ellipse cx="52" cy="98" rx="10" ry="15" transform="rotate(-24 52 98)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="148" cy="98" rx="10" ry="15" transform="rotate(24 148 98)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+  </symbol>
+
+  <symbol id="mc-cold" viewBox="0 0 200 200">
+    <ellipse cx="85" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="115" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="78" cy="158" rx="10" ry="14" transform="rotate(35 78 158)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="122" cy="158" rx="10" ry="14" transform="rotate(-35 122 158)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="100" cy="163" rx="33" ry="25" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <ellipse cx="100" cy="104" rx="56" ry="52" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <use href="#mcHat"/>
+    <ellipse cx="66" cy="118" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.8"/>
+    <ellipse cx="134" cy="118" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.8"/>
+    <ellipse cx="79" cy="100" rx="12.5" ry="15.5" fill="#fff" stroke="#14181d" stroke-width="4"/>
+    <ellipse cx="121" cy="100" rx="12.5" ry="15.5" fill="#fff" stroke="#14181d" stroke-width="4"/>
+    <circle cx="82" cy="103" r="6" fill="#14181d"/>
+    <circle cx="118" cy="103" r="6" fill="#14181d"/>
+    <circle cx="84.5" cy="100" r="2.2" fill="#fff"/>
+    <circle cx="120.5" cy="100" r="2.2" fill="#fff"/>
+    <path d="M88 126 l6 5 l6 -5 l6 5 l6 -5" fill="none" stroke="#14181d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="66" y="138" width="68" height="17" rx="8.5" fill="#ff8a5c" stroke="#14181d" stroke-width="5.5"/>
+    <path d="M84 140 V153 M100 140 V153 M116 140 V153" stroke="#e06a3c" stroke-width="3.5"/>
+    <g transform="rotate(14 126 158)">
+      <rect x="118" y="146" width="17" height="32" rx="7" fill="#ff8a5c" stroke="#14181d" stroke-width="5"/>
+    </g>
+    <ellipse cx="126" cy="130" rx="8" ry="5" fill="#fff" opacity="0.85"/>
+    <ellipse cx="137" cy="124" rx="5" ry="3.4" fill="#fff" opacity="0.7"/>
+    <path d="M28 92 q-6 7 0 14 M20 88 q-8 9 0 20" fill="none" stroke="#14181d" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <path d="M172 92 q6 7 0 14 M180 88 q8 9 0 20" fill="none" stroke="#14181d" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  </symbol>
+
+  <symbol id="mc-hot" viewBox="0 0 200 200">
+    <ellipse cx="85" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="115" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="64" cy="158" rx="9.5" ry="13" transform="rotate(18 64 158)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="142" cy="124" rx="9" ry="13" transform="rotate(-32 142 124)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="100" cy="163" rx="33" ry="25" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <ellipse cx="100" cy="104" rx="56" ry="52" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <use href="#mcHat"/>
+    <ellipse cx="66" cy="120" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <ellipse cx="134" cy="120" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <ellipse cx="79" cy="100" rx="12.5" ry="15.5" fill="#fff" stroke="#14181d" stroke-width="4"/>
+    <ellipse cx="121" cy="100" rx="12.5" ry="15.5" fill="#fff" stroke="#14181d" stroke-width="4"/>
+    <circle cx="82" cy="103" r="6.5" fill="#14181d"/>
+    <circle cx="118" cy="103" r="6.5" fill="#14181d"/>
+    <circle cx="84.5" cy="100" r="2.2" fill="#fff"/>
+    <circle cx="120.5" cy="100" r="2.2" fill="#fff"/>
+    <path d="M90 125 Q100 137 110 125" fill="none" stroke="#14181d" stroke-width="5" stroke-linecap="round"/>
+    <path d="M52 64 q5 8 0 12 q-5 -4 0 -12" fill="#7cc4f0" stroke="#14181d" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M42 88 q5 8 0 12 q-5 -4 0 -12" fill="#7cc4f0" stroke="#14181d" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M152 56 q5 8 0 12 q-5 -4 0 -12" fill="#7cc4f0" stroke="#14181d" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="166" cy="86" r="26" fill="#ff6b6b" stroke="#14181d" stroke-width="5.5"/>
+    <path d="M152 110 L145 122" stroke="#14181d" stroke-width="6" stroke-linecap="round"/>
+    <path d="M150 78 Q166 66 182 78" fill="none" stroke="#14181d" stroke-width="2.5" opacity="0.5"/>
+  </symbol>
+
+  <symbol id="mc-fog" viewBox="0 0 200 200">
+    <ellipse cx="85" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="115" cy="186" rx="11" ry="7" fill="var(--mc-deep,#67c4da)" stroke="#14181d" stroke-width="5"/>
+    <ellipse cx="66" cy="152" rx="13" ry="9" transform="rotate(-14 66 152)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="134" cy="152" rx="13" ry="9" transform="rotate(14 134 152)" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="6"/>
+    <ellipse cx="100" cy="163" rx="33" ry="25" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <ellipse cx="100" cy="104" rx="56" ry="52" fill="var(--mc-skin,#8be1f5)" stroke="#14181d" stroke-width="7"/>
+    <use href="#mcHat"/>
+    <ellipse cx="66" cy="118" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <ellipse cx="134" cy="118" rx="7.5" ry="4.5" fill="#ff9fb5" opacity="0.65"/>
+    <ellipse cx="79" cy="100" rx="12" ry="5.5" fill="#fff" stroke="#14181d" stroke-width="4"/>
+    <ellipse cx="121" cy="100" rx="12" ry="5.5" fill="#fff" stroke="#14181d" stroke-width="4"/>
+    <circle cx="81" cy="100" r="3.8" fill="#14181d"/>
+    <circle cx="119" cy="100" r="3.8" fill="#14181d"/>
+    <path d="M92 128 q4 -4 8 0 q4 4 8 0" fill="none" stroke="#14181d" stroke-width="4.5" stroke-linecap="round"/>
+    <ellipse cx="66" cy="172" rx="27" ry="7" fill="#cfd8e0" opacity="0.75"/>
+    <ellipse cx="132" cy="180" rx="30" ry="8" fill="#cfd8e0" opacity="0.7"/>
+    <ellipse cx="100" cy="160" rx="22" ry="6" fill="#cfd8e0" opacity="0.55"/>
+  </symbol>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="scanlines" aria-hidden="true"></div>
+
+<div class="app">
+
+  <!-- ===== 頂部 ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">◈</div>
+      <div>
+        <h1>香島天氣站 <span class="en">HK WEATHER NEXUS</span></h1>
+        <p class="sub">數據源：data.gov.hk · 一閃通數據庫 · 香港天文台</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="clockbox">
+        <div id="clock" class="clock">--:--:--</div>
+        <div id="dateLine" class="dateline">載入中…</div>
+      </div>
+      <button id="refreshBtn" class="btn-refresh" title="重新整理資料">⟳ 重新整理</button>
+      <div id="liveBadge" class="badge badge-demo">示範資料</div>
+    </div>
+  </header>
+
+  <!-- ===== 天氣警告橫幅 ===== -->
+  <div id="alertBar" class="alert-bar" hidden>
+    <svg class="ic alert-ic"><use href="#ic-alert"/></svg>
+    <div>
+      <strong id="alertTitle">天氣警告</strong>
+      <span id="alertText"></span>
+    </div>
+  </div>
+
+  <!-- ===== 特殊天氣提示橫幅 ===== -->
+  <div id="tipsBar" class="tips-bar" hidden>
+    <svg class="ic tips-ic"><use href="#ic-alert"/></svg>
+    <div><strong>特殊天氣提示</strong><span id="tipsText"></span></div>
+  </div>
+
+  <!-- ===== 主畫面 ===== -->
+  <main>
+
+    <!-- 現在天氣（英雄卡） -->
+    <section class="hero glass" id="heroCard">
+      <div class="hero-left">
+        <div class="hero-icon" id="heroIconWrap">
+          <svg class="ic ic-hero"><use id="heroIconUse" href="#ic-cloud"/></svg>
+        </div>
+        <div class="hero-temp">
+          <div class="temp-row">
+            <span id="tempNow" class="temp">--</span><span class="deg">°C</span>
+          </div>
+          <div id="condText" class="cond">正在連接數據庫…</div>
+          <div class="hero-meta">
+            <span id="feelsLike"> feels-like --°C</span> ·
+            <span id="tempRange">今日 --° / --°C</span>
+          </div>
+        </div>
+        <div class="hero-mascot" title="Happy · 天氣吉祥物">
+          <svg viewBox="0 0 200 200" aria-label="Happy"><use id="mascotUse" href="#mc-cloudy"/></svg>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="loc">◉ 中华人民共和国香港特别行政区 · 天文台</div>
+        <div class="updated" id="updatedLine">更新時間：--</div>
+      </div>
+    </section>
+
+    <!-- 今日天氣預測（天文台本地weather forecast） -->
+    <section class="today-strip glass" id="todayStrip" hidden>
+      <div class="ts-title"><span class="tick"></span><span id="tsPeriod">今日天氣預測</span></div>
+      <p id="tsDesc" class="ts-desc"></p>
+      <p id="tsOutlook" class="ts-outlook"></p>
+    </section>
+
+    <!-- 常用天氣資訊格線 -->
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat glass" data-k="humidity">
+        <svg class="ic stat-ic"><use href="#ic-drop"/></svg>
+        <div class="stat-body">
+          <div class="stat-label">相對濕度</div>
+          <div class="stat-value"><span id="vHumidity">--</span><small>%</small></div>
+          <div class="meter"><i id="mHumidity" style="width:0%"></i></div>
+        </div>
+      </div>
+      <div class="stat glass" data-k="wind">
+        <svg class="ic stat-ic"><use href="#ic-wind"/></svg>
+        <div class="stat-body">
+          <div class="stat-label">風速 · 風向</div>
+          <div class="stat-value"><span id="vWind">--</span><small> km/h</small></div>
+          <div class="stat-sub" id="vWindDir">--</div>
+        </div>
+      </div>
+      <div class="stat glass" data-k="pressure">
+        <svg class="ic stat-ic"><use href="#ic-gauge"/></svg>
+        <div class="stat-body">
+          <div class="stat-label">氣壓</div>
+          <div class="stat-value"><span id="vPressure">--</span><small> hPa</small></div>
+          <div class="stat-sub" id="vPressureTrend">--</div>
+        </div>
+      </div>
+      <div class="stat glass" data-k="visibility">
+        <svg class="ic stat-ic"><use href="#ic-eye"/></svg>
+        <div class="stat-body">
+          <div class="stat-label">能見度</div>
+          <div class="stat-value"><span id="vVis">--</span><small> km</small></div>
+        </div>
+      </div>
+      <div class="stat glass" data-k="uv">
+        <svg class="ic stat-ic"><use href="#ic-uv"/></svg>
+        <div class="stat-body">
+          <div class="stat-label">紫外線指數</div>
+          <div class="stat-value"><span id="vUV">--</span></div>
+          <div class="stat-sub" id="vUVLevel">--</div>
+        </div>
+      </div>
+      <div class="stat glass" data-k="dew">
+        <svg class="ic stat-ic"><use href="#ic-drop"/></svg>
+        <div class="stat-body">
+          <div class="stat-label">露點溫度</div>
+          <div class="stat-value"><span id="vDew">--</span><small> °C</small></div>
+          <div class="stat-sub" id="vComfort">--</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 九天天氣預報 -->
+    <section class="section">
+      <h2 class="sec-title"><span class="tick"></span>九天天氣預報 <em>9-DAY FORECAST</em></h2>
+      <div class="forecast9" id="forecast9"><!-- JS 生成 --></div>
+    </section>
+
+    <!-- 圖表區 -->
+    <section class="charts">
+      <div class="chart-card glass">
+        <h3 class="sec-title small"><span class="tick"></span>過渡二十四小時溫度趨勢 <em>TEMPERATURE</em></h3>
+        <div id="chartTemp" class="chart-box"></div>
+      </div>
+      <div class="chart-card glass">
+        <h3 class="sec-title small"><span class="tick"></span>相對濕度變化 <em>HUMIDITY</em></h3>
+        <div id="chartHum" class="chart-box"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>資料來源：<a href="https://data.gov.hk" target="_blank" rel="noopener">data.gov.hk（一閃通數據庫）</a> · 香港天文台 · 本應用程式僅供參考，實際天氣請以天文台正式發布為準。</p>
+    <p class="foot-en">HK WEATHER NEXUS · Powered by OGD Open Data · 每 10 分鐘自動更新</p>
+  </footer>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<!-- 漂浮版 Happy：英雄卡卷出畫面時出現，定期換位置避免遮挡文字 -->
+<div id="floatHappy" class="float-happy" aria-hidden="true">
+  <div class="fh-inner"><svg viewBox="0 0 200 200"><use id="floatHappyUse" href="#mc-cloudy"/></svg></div>
+</div>
+
+<script src="js/app.js?v=5"></script>
+</body>
+</html>
